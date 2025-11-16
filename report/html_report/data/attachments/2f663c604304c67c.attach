@@ -1,0 +1,1 @@
+{'method': 'get', 'url': 'http://192.168.11.131:8888/api/private/v1/users', 'headers': {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjUwMCwicmlkIjowLCJpYXQiOjE3NjMzMTY5NzksImV4cCI6MTc2MzQwMzM3OX0.JWeJS6fDJc-ajp4ZGwu6R9hl-8FYqVp7b6TjZI5EX5o'}, 'params': {'pagenum': 1, 'pagesize': 1}, 'data': None, 'json': None, 'files': None}

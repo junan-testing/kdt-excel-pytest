@@ -1,0 +1,4 @@
+INFO     root:test_runner.py:35 0.用例ID:5 模块:用户管理 场景:修改成功 标题:修改用户状态，修改成功
+INFO     root:analyse_case.py:37 1.解析请求数据，请求数据为:{'method': 'put', 'url': 'http://192.168.11.131:8888/api/private/v1/users/539/state/:true', 'headers': {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjUwMCwicmlkIjowLCJpYXQiOjE3NjMzMTY5NzksImV4cCI6MTc2MzQwMzM3OX0.JWeJS6fDJc-ajp4ZGwu6R9hl-8FYqVp7b6TjZI5EX5o'}, 'params': None, 'data': None, 'json': None, 'files': None}
+INFO     root:send_request.py:24 2.发送HTTP请求，响应文本为:{"data":{"id":539,"rid":-1,"username":"jay","mobile":null,"email":null,"mg_state":0},"meta":{"msg":"设置状态成功","status":200}}
+INFO     root:asserts.py:21 3.HTTP响应断言内容：实际结果(设置状态成功) == 预期结果($..msg)
