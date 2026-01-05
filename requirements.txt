@@ -5,3 +5,5 @@ pytest
 openpyxl
 allure-pytest
 jinja2
+redis
+pika
