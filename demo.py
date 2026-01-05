@@ -54,3 +54,9 @@ with open("./file/1.jpg", "rb") as file:
     print(res2.json())
 
 files={file:("1.jpg",open("./file/1.jpg","rb"),"jpg")}
+
+resp=requests.get("http://www.baidu.com?wd=1")
+print(resp.cookies)
+
+
+

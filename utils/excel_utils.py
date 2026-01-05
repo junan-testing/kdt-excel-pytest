@@ -6,7 +6,6 @@
 # @IDE : PyCharm
 
 import openpyxl
-import os
 
 from config.config import FILE_PATH, SHEET_NAME
 
