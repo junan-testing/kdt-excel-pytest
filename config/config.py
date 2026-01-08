@@ -9,7 +9,7 @@
 import os
 
 # 测试环境URL配置
-BASE_URL = "http://192.168.11.131:8888/api/private/v1"
+BASE_URL = "http://192.168.10.131:8888/api/private/v1"
 
 # 测试用例文件配置
 
