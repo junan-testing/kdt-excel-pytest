@@ -12,8 +12,8 @@ import os
 BASE_URL = "http://192.168.11.131:8888/api/private/v1"
 
 # 测试用例文件配置
-BASE_FILE_PATH = os.path.dirname(os.path.dirname(__file__))  # 获取项目根目录地址
-FILE_PATH = os.path.join(BASE_FILE_PATH + "\data\测试用例.xlsx")  # 设置绝对路径
+
+FILE_PATH = "./data/测试用例.xlsx" # 设置相对路径
 SHEET_NAME = "Sheet1"
 
 # mysql配置
