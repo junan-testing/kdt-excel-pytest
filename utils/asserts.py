@@ -7,10 +7,8 @@
 
 """断言工具"""
 import logging
-
 import allure
 import jsonpath
-
 from utils.send_request import send_database_request
 
 
@@ -18,10 +16,10 @@ from utils.send_request import send_database_request
 def http_assert(case, res):  # http响应断言
     if case["check"]:
         result = jsonpath.jsonpath(res.json(), case["check"])[0]  # 通过jsonpath去取断言值，excel中校验字段填的就是jsonpath的值
-        logging.info(f"3.HTTP响应断言内容：实际结果({result}) == 预期结果({case['check']})")
+        logging.info(f"3.HTTP响应断言内容：实际结果({result}) == 预期结果({case['expected']})")
         assert result == case["expected"]
     else:  # 如果check字段不存在（为空），直接通过字符串判断，预期结果是否在实际结果里面
-        logging.info(f"3.HTTP响应断言内容：预期结果({case['expected']}) in 预期结果({res.text})")
+        logging.info(f"3.HTTP响应断言内容：预期结果({case['expected']}) in 实际结果({res.text})")
         assert case["expected"] in res.text
 
 
