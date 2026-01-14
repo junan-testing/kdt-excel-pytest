@@ -19,7 +19,7 @@ class BaseAssert:
     @staticmethod
     def status_code_assert(status_code, result):
         """
-        做返回值的状态码的断言
+        请求状态码的断言
         :param status_code: 预期结果状态码
         :param result: 实际结果
         :return:布尔值
@@ -30,7 +30,7 @@ class BaseAssert:
     @staticmethod
     def code_assert(code, result):
         """
-        做返回值中的code码的断言
+        接口返回code码断言
         :param code: 预期结果中的code码
         :param result: 实际结果
         :return:布尔值
@@ -41,7 +41,7 @@ class BaseAssert:
     @staticmethod
     def str_assert(check_name, result):
         """
-        判断字符串是否存在响应的结果里面
+        字符串断言；判断字符串是否存在响应的结果里面
         :param check_name: 预期结果中的str(要检查的字段)
         :param  result: 实际返回值
         :return:布尔值
@@ -49,15 +49,25 @@ class BaseAssert:
         return check_name in str(result)  # 判断预期结果中的str是否在接口请求返回数据中
 
     @staticmethod
-    def type_assert(excepted_type, check_name, ):
+    def type_assert(excepted_type, check_name):
         """
-        判断返回值类型
+        返回值类型断言
         :param check_name: 要检查的字段
         :param excepted_type: 预期结果中的类型
         :return:布尔值
         """
         # isinstance()判断对象是否是一个已知的类型；例如：isinstance(1, int)返回True
         return isinstance(check_name, excepted_type)
+
+    @staticmethod
+    def time_assert(response_time, excepted_time):
+        """
+        响应时间断言
+        :param response_time: 响应时间
+        :param excepted_time: 预期响应时间
+        :return:布尔值
+        """
+        return response_time <= excepted_time
 
 
 class MainAsserts(BaseAssert):
@@ -85,6 +95,11 @@ class MainAsserts(BaseAssert):
                 for v in value:  # 遍历str的元组
                     logging.info(f"3.多重HTTP响应断言内容(str)：预期结果({v}) in 实际结果({self.__result})")
                     pytest.assume(self.str_assert(v, self.__result))
+            if key == "time":
+                response_time=GetKeywords.get_keyword(self.__result,"response_time") #实际响应时间
+                logging.info(f"3.多重HTTP响应断言内容(time)：预期结果({value}) >= ({response_time}) ")
+                pytest.assume(self.time_assert(response_time,value)) #预期响应时间此时就是value的值
+
             if key == "type":
                 # 1.在返回值里面不只是一个字段需要做类型断言
                 # type把字典改成一个元组，元组里面可以存放多个字段
@@ -95,13 +110,13 @@ class MainAsserts(BaseAssert):
                     index = v.get("index")
                     if index == "all":  # 如果索引字段是all,就获取全部数据的列表
                         res_list = GetKeywords.get_keywords(self.__result, check_name)
-                    # 列表需要去循环出来，然后放到新的类型列表里面去，然后再逐个判断
+                        # 列表需要去循环出来，然后放到新的类型列表里面去，然后再逐个判断
                         for res in res_list:
                             logging.info(f"3.HTTP多重响应断言内容(type): 预期结果({check_type}) in 实际结果({res})")
                             pytest.assume(self.type_assert(check_type, res))
 
-                    if isinstance(index, int): #判断索引是不是数字类型，如果是数字就说明不是提取的all
-                    # 通过index去获取第几个数据进行断言
+                    if isinstance(index, int):  # 判断索引是不是数字类型，如果是数字就说明不是提取的all
+                        # 通过index去获取第几个数据进行断言
                         res = GetKeywords.get_keyword(self.__result, check_name, index)
                         logging.info(f"3.HTTP多重响应断言内容(type): 预期结果({check_type}) in 实际结果({res})")
                         pytest.assume(self.type_assert(check_type, res))

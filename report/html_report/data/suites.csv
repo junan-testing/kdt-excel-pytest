@@ -1,4 +1,4 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","160","[ID:1]--成功获取验证码","testcases","Wed Jan 14 10:39:16 CST 2026","passed","Wed Jan 14 10:39:16 CST 2026","TestRunner","test_runner","",""
-"","299","[ID:2]--正常登录获取token","testcases","Wed Jan 14 10:39:16 CST 2026","passed","Wed Jan 14 10:39:16 CST 2026","TestRunner","test_runner","",""
-"","45","[ID:3]--获取商品品牌","testcases","Wed Jan 14 10:39:16 CST 2026","passed","Wed Jan 14 10:39:16 CST 2026","TestRunner","test_runner","",""
+"","177","[ID:1]--成功获取验证码","testcases","Wed Jan 14 12:07:34 CST 2026","passed","Wed Jan 14 12:07:35 CST 2026","TestRunner","test_runner","",""
+"","243","[ID:2]--正常登录获取token","testcases","Wed Jan 14 12:07:35 CST 2026","passed","Wed Jan 14 12:07:35 CST 2026","TestRunner","test_runner","",""
+"","62","[ID:3]--获取商品品牌","testcases","Wed Jan 14 12:07:35 CST 2026","passed","Wed Jan 14 12:07:35 CST 2026","TestRunner","test_runner","",""
