@@ -41,12 +41,7 @@ class TestRunner:
 
         # 核心步骤3: 处理断言
         # http响应断言
-        try:
-            eval(case["check"])  # 如果eval可以把check字段转换成字典，说明是多重校验；报错说明是字符串
-        except:
-            http_assert(case, res)  # 普通断言
-        else:
-            http_asserts(case, res)  # 多重断言
+        http_assert(case,res)
 
         # 数据库断言
         database_assert(case)

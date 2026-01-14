@@ -12,10 +12,7 @@
 import logging
 
 import allure
-import pymysql
 import requests
-
-from config.config import DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
 from utils.database import Database
 
 
@@ -32,7 +29,7 @@ def send_http_request(request_data):
 
 
 def send_database_request(sql):  # 发送数据库请求;这一步有时候不是必须的，所以不用加step方法
-    Database().get_one(sql)
+    return Database().get_one(sql)
     # conn = pymysql.Connect(
     #     host=DB_HOST,
     #     port=DB_PORT,
@@ -50,3 +47,6 @@ def send_database_request(sql):  # 发送数据库请求;这一步有时候不�
     # cur.close()
     # conn.close()
     # return result[index]
+
+if __name__ == '__main__':
+    print("测试仓库4" in str(send_database_request("select name from base_data_store_center where code='test_ck_04';")))

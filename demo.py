@@ -6,7 +6,6 @@
 # @IDE : PyCharm
 import jinja2
 
-
 # data = {"name": "zhangsan"}
 # t = jinja2.Template("my name is {{name}}")
 # print(t.render(data))
@@ -89,15 +88,91 @@ import jinja2
 #     print(u1.get_age())
 #     u1.run()
 
+# """
+#     面向对象，多态；接口
+# """
+#
+# class Dog:
+#     def jiao(self):
+#         print("汪汪叫")
+#
+#
+# class Cat:
+#     def jiao(self):
+#         print("喵喵叫")
+#
+#
+# def make_it(obj):
+#     obj = obj.jiao()
+#
+#
+# if __name__ == '__main__':
+#     A = Dog()
+#     B = Cat()
+#     make_it(B)
 
-class Person(object):
-    def __init__(self):
-        self.name = "zhangsan"
+# """
+#     多态；方法重写
+#     #方法重写来实现的多态，是定义父类里面已经存在的方法
+#     #当父类里面已经存在的方法，不能满足子类的要求的时候
+#     #在子类里面定义一个和父类的方法名一样的方法 覆盖父类的方法
+# """
+#
+#
+# class Animail:
+#     def jiao(self):
+#         print("动物都会叫")
+#         raise NotImplementedError
+#
+#
+# class Dog(Animail):
+#     def jiao(self):
+#         print("狗会汪汪")
+#
+#
+# class Cat(Animail):
+#     def jiao2(self):
+#         print("猫会喵喵叫")
+#
+#
+# def make_it(obj):
+#     obj.jiao()
+#
+#
+# if __name__ == '__main__':
+#     A = Cat()
+#     make_it(A)
 
+# """
+#     方法重写；抽象基类
+# """
+#
+# from abc import ABC, abstractmethod
+#
+#
+# class Animail(ABC):
+#     @abstractmethod
+#     def jiao(self):
+#         print("动物都会叫")
+#
+#
+# class Dog(Animail):
+#     def jiao1(self):
+#         print("狗会汪汪叫")
+#
+#
+# class Cat(Animail):
+#     def jiao(self):
+#         print("猫会喵喵叫")
+#
+#
+# if __name__ == '__main__':
+#     # M = Cat()
+#     # M.jiao()
+#     g=Dog()
+#     g.jiao()
 
-class Student(Person):
-    pass
-
-
-if __name__ == '__main__':
-    print(Student().name)
+list1 = ["a", "b", "c"]
+list2 = [1, 3, 7]
+for i,j in zip(list1, list2):
+    print(i,j)

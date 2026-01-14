@@ -60,7 +60,9 @@ class Database:
 
 if __name__ == '__main__':
     db = Database()
-    print(db.get_one("select * from base_data_product_brand"))
-    sql1 = "select * from tbl_shop"
-    sql2 = "select * from tbl_shop"
-    db.execute_sql(sql1, sql2)
+    print(db.get_one("select name from base_data_store_center where code='test_ck_03';"))
+
+    print(Database().get_one("select name from base_data_store_center where code='test_ck_04';"))
+    # sql1 = "select * from tbl_shop"
+    # sql2 = "select * from tbl_shop"
+    # db.execute_sql(sql1, sql2)
