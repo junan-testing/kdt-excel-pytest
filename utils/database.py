@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+# -*- coding : utf-8 -*-
+# @Time : 2026/1/11 00:07
+# @Author : LYH
+# @File : database.py
+# @IDE : PyCharm
+
+import pymysql
+from pymysql.cursors import DictCursor
+from apiException.custom_exception import *
+from config.config import *
+import logging
+
+
+class Database:
+    def __init__(self):
+        # 因为只在类里面使用，将这个变量设为私有属性
+        self.__db = self.__get_conn()
+
+    @staticmethod
+    def __get_conn():
+        try:
+            conn = pymysql.Connect(
+                host=DB_HOST,
+                port=DB_PORT,
+                database=DB_NAME,
+                user=DB_USER,
+                password=DB_PASSWORD,
+                charset="utf8",
+                autocommit=True
+            )
+            return conn
+        except Exception as e:
+            logging.error(f"数据库连接失败，错误异常是：{e}")
+            raise DatabaseException
+
+    def get_one(self, sql):
+        if self.__db:
+            try:
+                # 执行sql，需要返回值--查询
+                with self.__db.cursor(DictCursor) as cur:
+                    cur.execute(sql)
+                    return cur.fetchone()
+            except Exception as e:
+                logging.error(f"数据库查询失败，错误异常是：{e}")
+                raise GetDatabaseException
+
+    def execute_sql(self, *sqls):  # *参数，表示不定传参，打包成一个元组
+        if self.__db:
+            try:
+                # 执行sql，不需要返回值--删除，修改
+                with self.__db.cursor(DictCursor) as cur:
+                    for sql in sqls:
+                        cur.execute(sql)
+                    # print(f"受影响行数：[{self.__db.affected_rows()}]行")
+            except Exception as e:
+                logging.error(f"数据库修改/删除异常，错误异常是：{e}")
+                raise ExecuteSqlException
+
+
+if __name__ == '__main__':
+    db = Database()
+    print(db.get_one("select * from base_data_product_brand"))
+    sql1 = "select * from tbl_shop"
+    sql2 = "select * from tbl_shop"
+    db.execute_sql(sql1, sql2)

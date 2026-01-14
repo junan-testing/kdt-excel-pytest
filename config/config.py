@@ -25,5 +25,5 @@ DB_PASSWORD = "123456"
 
 # mysql资源销毁;清理测试数据
 SQL1 = "select * from tbl_shop;"
-SQL2 = ""
+SQL2 = "select * from tbl_shop;"
 SQL3 = ""

@@ -4,13 +4,12 @@
 # @Author : LYH
 # @File : test_runner.py
 # @IDE : PyCharm
-import logging
 
 from jinja2 import Template
 import pytest
 from utils.allure_utils import allure_init
 from utils.analyse_case import analyse_case
-from utils.asserts import http_assert, database_assert
+from utils.asserts import *
 from utils.excel_utils import read_excel
 from utils.extractor import json_extractor, database_extractor
 from utils.send_request import send_http_request
@@ -42,7 +41,12 @@ class TestRunner:
 
         # 核心步骤3: 处理断言
         # http响应断言
-        http_assert(case, res)
+        try:
+            eval(case["check"])  # 如果eval可以把check字段转换成字典，说明是多重校验；报错说明是字符串
+        except:
+            http_assert(case, res)  # 普通断言
+        else:
+            http_asserts(case, res)  # 多重断言
 
         # 数据库断言
         database_assert(case)

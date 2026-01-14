@@ -16,30 +16,37 @@ import pymysql
 import requests
 
 from config.config import DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
+from utils.database import Database
 
 
 @allure.step("2.发送HTTP请求")
 def send_http_request(request_data):
     res = requests.request(**request_data)
-    logging.info(f"2.发送HTTP请求，响应文本为:{res.text}")
-    return res
+    response = {
+        "status_code": res.status_code,
+        "json_data": res.json(),
+        "response_time": res.elapsed.total_seconds() * 1000
+    }
+    logging.info(f"2.发送HTTP请求，响应内容为:{response}")
+    return response
 
 
-def send_database_request(sql, index=0):  # 发送数据库请求;这一步有时候不是必须的，所以不用加step方法
-    conn = pymysql.Connect(
-        host=DB_HOST,
-        port=DB_PORT,
-        database=DB_NAME,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        charset="utf8",
-        # autocommit=True  # 自动提交
-    )
-    cur = conn.cursor()
-    # 执行语句
-    cur.execute(sql)
-    result = cur.fetchone()  # 返回的是一行元组数据();要取用时需要用result[0]
-    # 关闭游标和连接
-    cur.close()
-    conn.close()
-    return result[index]
+def send_database_request(sql):  # 发送数据库请求;这一步有时候不是必须的，所以不用加step方法
+    Database().get_one(sql)
+    # conn = pymysql.Connect(
+    #     host=DB_HOST,
+    #     port=DB_PORT,
+    #     database=DB_NAME,
+    #     user=DB_USER,
+    #     password=DB_PASSWORD,
+    #     charset="utf8",
+    #     # autocommit=True  # 自动提交
+    # )
+    # cur = conn.cursor()
+    # # 执行语句
+    # cur.execute(sql)
+    # result = cur.fetchone()  # 返回的是一行元组数据();要取用时需要用result[0]
+    # # 关闭游标和连接
+    # cur.close()
+    # conn.close()
+    # return result[index]
