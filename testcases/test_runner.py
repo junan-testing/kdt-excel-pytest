@@ -11,7 +11,7 @@ from utils.allure_utils import allure_init
 from utils.analyse_case import analyse_case
 from utils.asserts import *
 from utils.excel_utils import read_excel
-from utils.extractor import json_extractor, database_extractor
+from utils.extractor import perform_extractions
 from utils.send_request import send_http_request
 
 data = read_excel()
@@ -41,14 +41,19 @@ class TestRunner:
 
         # 核心步骤3: 处理断言
         # http响应断言
-        http_assert(case,res)
+        http_assert(case, res)
 
         # 数据库断言
         database_assert(case)
 
         # 核心步骤4: 提取
-        # json提取
-        json_extractor(case, all, res)
+        perform_extractions(case,all,res)
 
-        # 数据库提取;这里用的值是示例的值，无实际意义
-        database_extractor(case, all)
+        # # json提取
+        # json_extractor(case, all, res)
+        #
+        # # 数据库提取;这里用的值是示例的值，无实际意义
+        # database_extractor(case, all)
+        #
+        # # 正则提取;
+        # re_extractor(case,all,res)
