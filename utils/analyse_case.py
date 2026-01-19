@@ -9,14 +9,17 @@
 解析测试用例
 """
 import logging
+import os
+
 import allure
-from config.config import BASE_URL
 from utils.data_preprocessor import *
+
 
 @allure.step("1.解析请求数据")
 def analyse_case(case):
     method = case["method"]
-    url = BASE_URL + case["path"]
+    # url = BASE_URL + case["path"]
+    url = os.environ["URL"] + case["path"] #环境变量拿过来的url
     headers = eval(case["headers"]) if isinstance(case["headers"], str) else None
     params = eval(case["params"]) if isinstance(case["params"], str) else None
     data = eval(case["data"]) if isinstance(case["data"], str) else None

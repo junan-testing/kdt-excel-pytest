@@ -12,6 +12,7 @@ from utils.send_message import send_message
 
 
 if __name__ == "__main__":
-    pytest.main(["-vs", "./testcases/test_runner.py", "--alluredir", "./report/json_report", "--clean-alluredir"])
+    pytest.main(
+        ["-vs", "./testcases/test_runner.py", "--alluredir", "./report/json_report", "--clean-alluredir", "--env=test"])
     os.system("allure generate ./report/json_report -o ./report/html_report --clean")
-    send_message()  # 报告生成后，发送通知
+    # send_message()  # 报告生成后，发送通知

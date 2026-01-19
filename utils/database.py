@@ -4,14 +4,27 @@
 # @Author : LYH
 # @File : database.py
 # @IDE : PyCharm
+import os
 
 import pymysql
 from pymysql.cursors import DictCursor
 from apiException.custom_exception import *
-from config.config import *
+from utils.config_parser import GetConfig
 import logging
 
 
+def singleton(cls):  # 装饰器使用单实例
+    instance = {}
+
+    def get_instance(*args, **kwargs):
+        if cls not in instance:
+            instance[cls] = cls(*args, **kwargs)
+        return instance[cls]
+
+    return get_instance
+
+
+@singleton
 class Database:
     def __init__(self):
         # 因为只在类里面使用，将这个变量设为私有属性
@@ -19,14 +32,19 @@ class Database:
 
     @staticmethod
     def __get_conn():
+        # 创建连接对象的方法
+        # __data = GetConfig().get_database_data("test_database")  # 拿到数据库配置信息
+        __data = eval(os.environ["DATABASE"]) #拿过来的环境变量是字符串，需要转成字典
+        # print(__data)
         try:
             conn = pymysql.Connect(
-                host=DB_HOST,
-                port=DB_PORT,
-                database=DB_NAME,
-                user=DB_USER,
-                password=DB_PASSWORD,
-                charset="utf8",
+                # host=DB_HOST,
+                # port=DB_PORT,
+                # database=DB_NAME,
+                # user=DB_USER,
+                # password=DB_PASSWORD,
+                # charset="utf8",
+                **__data,
                 autocommit=True
             )
             return conn
@@ -60,9 +78,10 @@ class Database:
 
 if __name__ == '__main__':
     db = Database()
-    print(db.get_one("select name from base_data_store_center where code='test_ck_03';"))
+    print(db.get_one("select * from base_data_store_center"))
+    # print(db.get_one("select name from base_data_store_center where code='test_ck_03';"))
 
-    print(Database().get_one("select name from base_data_store_center where code='test_ck_04';"))
+    # print(Database().get_one("select name from base_data_store_center where code='test_ck_04';"))
     # sql1 = "select * from tbl_shop"
     # sql2 = "select * from tbl_shop"
     # db.execute_sql(sql1, sql2)
