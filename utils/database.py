@@ -11,17 +11,7 @@ from pymysql.cursors import DictCursor
 from apiException.custom_exception import *
 from utils.config_parser import GetConfig
 import logging
-
-
-def singleton(cls):  # 装饰器使用单实例
-    instance = {}
-
-    def get_instance(*args, **kwargs):
-        if cls not in instance:
-            instance[cls] = cls(*args, **kwargs)
-        return instance[cls]
-
-    return get_instance
+from utils.decorator import singleton
 
 
 @singleton
@@ -34,7 +24,8 @@ class Database:
     def __get_conn():
         # 创建连接对象的方法
         # __data = GetConfig().get_database_data("test_database")  # 拿到数据库配置信息
-        __data = eval(os.environ["DATABASE"]) #拿过来的环境变量是字符串，需要转成字典
+        # print(os.environ)
+        __data = eval(os.environ["DATABASE"])  # 拿过来的环境变量是字符串，需要转成字典
         # print(__data)
         try:
             conn = pymysql.Connect(
@@ -77,7 +68,8 @@ class Database:
 
 
 if __name__ == '__main__':
-    db = Database()
+    os.environ["DATABASE"] = '{"host": "192.168.10.164", "port": 3306, "database": "xingyun", "user": "root", "password": "123456"}'
+    db = Database()  # 报错的原因是环境变量没有DATABASE的值
     print(db.get_one("select * from base_data_store_center"))
     # print(db.get_one("select name from base_data_store_center where code='test_ck_03';"))
 

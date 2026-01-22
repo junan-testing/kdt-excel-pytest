@@ -6,10 +6,11 @@
 # @IDE : PyCharm
 
 import openpyxl
-
 from config.config import FILE_PATH, SHEET_NAME
+from utils.decorator import group_sort_decorator
 
 
+@group_sort_decorator
 def read_excel(file_path=FILE_PATH, sheet_name=SHEET_NAME):
     wb = openpyxl.load_workbook(file_path)
     # st = wb.active #获取激活状态的sheet表
@@ -28,6 +29,8 @@ def read_excel(file_path=FILE_PATH, sheet_name=SHEET_NAME):
 
 
 if __name__ == '__main__':
+    # print(read_excel())
+    # zip([1, 2, 3], ["a", "b", "c"])
+    # print(dict(zip([1, 2, 3], ["a", "b", "c"])))
+
     print(read_excel())
-# zip([1, 2, 3], ["a", "b", "c"])
-# print(dict(zip([1, 2, 3], ["a", "b", "c"])))

@@ -33,10 +33,10 @@
 #                })
 
 """企业微信消息发送"""
+import time
+
 import requests
 import json
-
-from config.config import report_link
 
 # 1.企业微信没有第三方的库
 
@@ -237,18 +237,168 @@ headers = {"Content-Type": "application/json"}
 #     print(a2)
 
 
-"""configparser 操作ini文件"""
+# """configparser 操作ini文件"""
+#
+# import configparser
+#
+# cfg = configparser.ConfigParser()
+#
+# cfg.read("environment.ini", encoding="utf-8")
+#
+# print(cfg.sections())
+#
+# print(cfg.options("mysql"))
+#
+# print(cfg.get("mysql", "db_host"))
+#
+# print(cfg.items("mysql"))
 
-import configparser
+# def pytest_addoption(parse):
+#     parse.addopton(
+#         "env",
+#         action="store",
+#         default=" test",
+#         help="运行环境参数"
+#     )
 
-cfg = configparser.ConfigParser()
+# import os
+#
+# print(__file__)
+# print(os.path.dirname(__file__))
+# print(os.path.realpath(__file__))  # 绝对路径
+# print(os.path.dirname(os.path.realpath(__file__)))
+# print(os.path.dirname(os.path.realpath(__file__)).replace("\\", "/"))
+# print(os.path.abspath(__file__))  # 绝对路径
 
-cfg.read("environment.ini", encoding="utf-8")
+""" 读取csv文件"""
 
-print(cfg.sections())
+import csv
 
-print(cfg.options("mysql"))
+# with open(" test.csv", "r", encoding="utf8") as fd:
+#     data = csv.reader(fd)
+#     data=csv.writer()
+#     print(data)
+#     for row in data:
+#         print(row)
 
-print(cfg.get("mysql", "db_host"))
+# data = [
+#     ["name", "age", "city"],
+#     ["jack", "21", "cq"],
+#     ["tom", "19", "wh"],
+#     ["jerry", "20", "cs"]
+# ]
+#
+# with open(" test.csv", "w", encoding="utf8", newline="") as fd:
+#     writer = csv.writer(fd)
+#     writer.writerows(data)
 
-print(cfg.items("mysql"))
+# data = [
+#     {"name": "jack", "age": 21, "city": "wh"},
+#     {"name": "tom", "age": 22, "city": "sh"},
+#     {"name": "hope", "age": 19, "city": "cq"},
+#     {"name": "light", "age": 17, "city": "nn"},
+# ]
+# fieldnames = ["name", "age", "city"]
+# with open(" test.csv", "w", encoding="utf8", newline="") as fq:
+#     writer = csv.DictWriter(fq, fieldnames=fieldnames)
+#     writer.writeheader()
+#     writer.writerows(data)
+
+# import os
+#
+# # 判断文件是否存在
+# if not os.path.exists("test.csv") or os.path.getsize("test.csv") == 0:
+#     print("不存在")
+# else:
+#     print("存在")
+
+# """ 默认字典 """
+# from collections import defaultdict
+#
+# # data = defaultdict(int)
+# # data3 = defaultdict(str)
+# # data2=dict()
+# #
+# # print(data["A"])
+# data = [
+#     {"story": "仓库信息", "order": "1"},
+#     {"story": "登录", "order": "1"},
+#     {"story": "获取验证码", "order": "1"},
+#     {"story": "仓库信息", "order": "3"},
+#     {"story": "商品管理", "order": "2"},
+#     {"story": "用户管理", "order": "1"},
+#     {"story": "仓库信息", "order": "2"},
+#     {"story": "商品管理", "order": "1"}
+# ]
+# order_group = defaultdict(list)
+# for i in data:
+#     order_group[i["story"]].append(i)
+#
+# print(order_group)
+
+# """"itemgetter对字典进行排序"""
+#
+# from operator import itemgetter
+# from collections import defaultdict
+#
+# # #
+# # # data = [1, 2, 3, 4, 5, 6]
+# # # get_data = itemgetter(1)  # 获取索引为1的元素
+# # # print(get_data(data))
+# #
+# # data2 = {"name": "jack", "age": 20, "sex": "男"}
+# # # get_data = itemgetter("name", "age", "sex")
+# # # print(get_data(data2))
+# #
+# # get_data = itemgetter("name", "age")
+# # print(get_data(data2))
+#
+# data = [
+#     {"story": "仓库信息", "order": 1},
+#     {"story": "登录", "order": 100},
+#     {"story": "获取验证码", "order": 99},
+#     {"story": "仓库信息", "order": 3},
+#     {"story": "商品管理", "order": 200},
+#     {"story": "用户管理", "order": 32},
+#     {"story": "仓库信息", "order": 123},
+#     {"story": "商品管理", "order": 1}
+# ]
+# order_group = defaultdict(list)
+# for i in data:
+#     order_group[i["story"]].append(i)
+# print(order_group)
+
+"""
+all()函数作用：
+    判断一个可迭代对象（如列表、元组）中的所有元素是否都为真（或为空）。
+    - 全为真 → 返回 True
+    - 有一个假 → 返回 False
+    - 空序列 → 返回 True
+    “全真才真，一假即假，空则为真。”
+"""
+
+# list1 = [1, 2]
+# list2 = [1, 2]
+# print(all(i in list2 for i in list1))
+
+# """setdefault字典设置默认值"""
+# dict1 = {"name": "jack"}
+# dict1.setdefault("age", 18)
+# print(dict1)  # {'name': 'jack', 'age': 18};  #如果字典没有"age"，则设置该键的值为18
+
+"""python多线程"""
+import threading
+
+
+def task(thread_name, delay):
+    print(f"{thread_name}线程开始执行")
+    time.sleep(delay)
+    print(f"{thread_name}线程执行结束")
+
+
+t1 = threading.Thread(target=task, args=("线程1", 2))
+t2 = threading.Thread(target=task, args=("线程2", 2))
+t3 = threading.Thread(target=task, args=("线程3", 1))
+t1.start()
+t2.start()
+t3.start()

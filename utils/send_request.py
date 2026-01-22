@@ -10,22 +10,33 @@
         因为@allure.step()只能作用于函数，所以需要对http进行封装，另外也需要对数据库请求进行封装
 """
 import logging
-
 import allure
 import requests
 from utils.database import Database
+from utils.slow_api_write_csv import ApiLogger
+from utils.http_requester import HttpRequester
 
 
 @allure.step("2.发送HTTP请求")
-def send_http_request(request_data):
-    res = requests.request(**request_data)
-    response = {
-        "status_code": res.status_code,
-        "json_data": res.json(),
-        "response_time": res.elapsed.total_seconds() * 1000
-    }
-    logging.info(f"2.发送HTTP请求，响应内容为:{response}")
-    return response
+def send_http_request(**request_data):
+    return HttpRequester().send_request(**request_data)
+    # res = requests.request(**request_data)
+    # response = {
+    #     "status_code": res.status_code,
+    #     "json_data": res.json(),
+    #     "response_time": res.elapsed.total_seconds() * 1000
+    # }
+    # # 慢接口写入csv文件
+    # ApiLogger().log_request(
+    #     res.url,
+    #     request_data["method"],
+    #     request_data["params"],
+    #     request_data["data"],
+    #     request_data["json"],
+    #     response["response_time"]
+    # )
+    # logging.info(f"2.发送HTTP请求，响应内容为:{response}")
+    # return response
 
 
 def send_database_request(sql):  # 发送数据库请求;这一步有时候不是必须的，所以不用加step方法
@@ -48,5 +59,11 @@ def send_database_request(sql):  # 发送数据库请求;这一步有时候不�
     # conn.close()
     # return result[index]
 
+
 if __name__ == '__main__':
+    # 报错是因为全局变量里面没有DATABASE
+    import os
+
+    os.environ[
+        "DATABASE"] = '{"host": "192.168.10.164", "port": 3306, "database": "xingyun", "user": "root", "password": "123456"}'
     print("测试仓库4" in str(send_database_request("select name from base_data_store_center where code='test_ck_04';")))

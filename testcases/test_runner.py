@@ -14,11 +14,11 @@ from utils.excel_utils import read_excel
 from utils.extractor import perform_extractions
 from utils.send_request import send_http_request
 
-data = read_excel()
 
 
 class TestRunner:
-    data = read_excel()  # 读测试用例文件中的全部数据, 用属性保存即可
+    # 读测试用例文件中的全部数据, 用属性保存即可
+    data = read_excel()
     all = {}  # 提取后的数据需要初始化一个全局的属性来保存, 可以使用 {} 空字典
 
     @pytest.mark.parametrize("case", data)
@@ -37,7 +37,7 @@ class TestRunner:
         request_data = analyse_case(case)
 
         # 核心步骤2: 发起请求, 得到响应结果
-        res = send_http_request(request_data)
+        res = send_http_request(**request_data)
 
         # 核心步骤3: 处理断言
         # http响应断言

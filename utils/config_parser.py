@@ -9,13 +9,13 @@
 
 import configparser
 from config.config import env_ini_path, message_ini_path
-
+from utils.decorator import singleton
 
 # 单例模式
 # 该类属于文件操作的类，在读取mysql配置文件，消息通知文件都会使用到
 # 可以考虑单例模式
 
-
+@singleton
 class GetConfig:
     def __init__(self):
         self.cfg = configparser.ConfigParser()
@@ -76,4 +76,5 @@ if __name__ == '__main__':
     # print(c1.get_message_wechat())
     # print(c1.get_message_email())
     # print(c1.get_message_report_path())
-    print(c1.get_base_url())
+    print(c1.get_base_url("test_base_url"))
+    print(c1.get_database_data("test_database"))
