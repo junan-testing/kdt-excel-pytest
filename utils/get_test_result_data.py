@@ -73,4 +73,4 @@ def get_test_result_data():
 
 
 if __name__ == '__main__':
-    get_test_result_data()
+    print(get_test_result_data())

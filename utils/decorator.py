@@ -8,6 +8,7 @@
 
 from collections import defaultdict
 from operator import itemgetter
+from utils.http_requester import HttpRequester
 
 
 # 分组排序装饰器
@@ -20,19 +21,19 @@ def group_sort_decorator(func):
 
     def wrapper():
         data = func()
-        group_data = defaultdict(list)
+        grouped_data = defaultdict(list)
 
         # 遍历了excel读取出来的数据，然后根据story字段(作为key)进行分组
         for story in data:
-            group_data[story["story"]].append(story)  # 最后输出是一个字典，key是story字段，value是列表
+            grouped_data[story["story"]].append(story)  # 最后输出是一个字典，key是story字段，value是列表
         # sorted_group_data = {}
         # for story, item in group_data.items():
         #     sorted_group_data[story] = sorted(item, key=itemgetter("order"))  # 对列表进行排序
         # 上方代码优化成字典推导式
-        sorted_group_data = {story: sorted(item, key=itemgetter("order")) for story, item in group_data.items()}
+        sorted_grouped_data = {story: sorted(item, key=itemgetter("order")) for story, item in grouped_data.items()}
         # 把数据结构还原为原始的read_excel函数返回的数据结构
         res_data = []
-        for value in sorted_group_data.values():
+        for value in sorted_grouped_data.values():
             res_data.extend(value)  # extend;将一个可迭代对象（如列表、元组、字符串）的所有元素逐一添加到当前列表末尾
         return res_data
 
@@ -54,3 +55,13 @@ def singleton(cls):
         return instance[cls]
 
     return get_instance
+
+
+# 使用装饰器简化调用方式
+# send_request的装饰器
+def http_request_wrapper(func):
+    def wrapper(*args, **kwargs):
+        data = func(*args, **kwargs)
+        return HttpRequester().send_request(**data)
+
+    return wrapper

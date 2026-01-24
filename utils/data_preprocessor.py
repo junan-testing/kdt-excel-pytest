@@ -9,18 +9,35 @@
     图片验证码数据预处理
     ddddocr.DdddOcr().classification() 支持 PNG，也直接支持 JPEG、BMP 等常见格式的 bytes 或 PIL.Image 对象
 """
-# OCR识别需要用到的库
-import ddddocr
+
+import os
+import ddddocr  # OCR识别需要用到的库
+import requests
 from PIL import Image  # 这个库用于读取图片
 import base64
 from io import BytesIO  # 字节流
+from utils.get_keywords import GetKeywords
 
 
-def dddd_ocr_text(data):
+# 因为登录失败是因为验证码的问题导致的，所以单独对登录失败进行失败重试是达不到效果的
+# 所以需要在登录时同时调用获取验证码接口，因此考虑直接将验证码获取接口封装在数据预处理工具中
+def get_auth_captcha():
+    payload = {
+        "method": "get",
+        "url": os.environ["URL"] + "/api/auth/captcha",
+    }
+    response = requests.request(**payload).json()
+    sn = GetKeywords.get_keyword(response, "sn")
+    image = GetKeywords.get_keyword(response, "image")
+    return sn, image
+
+
+def dddd_ocr_text():
     """
     进行OCR识别的函数
     :return: 识别后的文本
     """
+    sn, data = get_auth_captcha()
     # 分割data文本，得到头部信息和Base64编码部分
     encode_data = data.split(",")[1]
 
@@ -30,12 +47,42 @@ def dddd_ocr_text(data):
     # 把解码数据调整为图像数据
     image = Image.open(BytesIO(decode_data))
 
-
     # 初始化
     ocr = ddddocr.DdddOcr()
-    return ocr.classification(image)
+    text = ocr.classification(image)
+    return sn, text
+
+
+sn_text = {}  # 用于存下全局的验证码和sn
+
+run_nums = 0  # 用于表示次数来控制失败重试的时候会执行代码
+
+
+def get_res_sn_text():
+    """
+    调用识别来获取sn和验证码
+    通过去全局变量sn_text的控制来实现只去调用一次dddd_ocr_text
+    """
+    # 判断全局变量为空的时候才会去调用dddd_ocr_text函数
+    global run_nums
+    # 调用两次get_res_sn_text()后，分别处理完验证码和sn后才会刷新获取验证码和sn
+    # 因为请求数据data中会调用两次，如下main中所示
+    if not sn_text or run_nums % 2 == 0:
+        sn, text = dddd_ocr_text()
+        sn_text["sn"] = sn
+        sn_text["text"] = text
+
+    # 每次执行 +1
+    run_nums += 1
+
+    return sn_text
 
 
 if __name__ == '__main__':
-    data = "data:image/jpeg;base64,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"
-    print(dddd_ocr_text(data))
+    os.environ["URL"] = "http://192.168.10.164:5173"
+    # print(dddd_ocr_text())
+
+    data = {"password": "admin", "username": "1000@admin", "sn": get_res_sn_text()["sn"],
+            "captcha": get_res_sn_text()["text"]}
+    # 调用两次get_res_sn_text()后，分别处理完验证码和sn后才会刷新获取验证码和sn
+    print(data)

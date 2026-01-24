@@ -79,7 +79,34 @@ def pytest_addoption(parser):
         default="test",
         help="运行时的环境配置参数(test、sting、prod)"
     )
+
+
 # --env   新的命令行选项的名字
 # action="store",  当前选项被提供的时候，值应该存储起来
 # default="test",  如果命令行没有传 --env 这个参数，那么就使用默认
 # help="运行时的环境配置参数"  提供的选项的帮助信息，在pytest --help的时候会提示
+
+# 测试用例执行之后，会执行这个方法; 作用是收集测试用例完成之后对测试用例进行修改和操作。
+def pytest_collection_modifyitems(config, items):
+    # config:pytest的配置信息，比如命令行参数，插件配置
+    # items：测试用例列表，每个元素都是pytest.item对象，表示一个具体的测试用例
+    # print(1111111111111)
+    # print(config.getoption("--env")) # 输出结果是传入的环境参数test,跟pytest_configure方法类似
+    # print(items)
+    for item in items:
+        # print(item)
+        # print(item.name)
+        # item.callspec.params.get("case", {}) 是用来获取当前测试用例通过 @pytest.mark.parametrize
+        # 传入的参数中，名为 "case" 的那个参数值；如果没传，就返回空字典 {}
+        case = item.callspec.params.get("case", {})
+        # print(case)
+        # 拿到测试用例的每个状态
+        # print(case.get("is_true"))
+
+        # 判断is_true为False的时候跳过测试
+        if not case.get("is_true"):
+            item.add_marker(pytest.mark.skip(reason="标记为跳过的测试用例"))  # 添加标记
+        # print(case.get("reruns")) #打印重试次数进行调试
+        # 判断失败重试的次数，大于0的时候去进行重试
+        if case.get("reruns") > 0:
+            item.add_marker(pytest.mark.flaky(reruns=case.get("reruns")))

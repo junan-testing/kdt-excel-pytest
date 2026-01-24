@@ -14,8 +14,9 @@
         - 超时时间：通过requests进行超时时间的设置
 """
 import logging
+import allure
 import requests
-
+import threading
 from utils.slow_api_write_csv import ApiLogger
 
 
@@ -25,6 +26,23 @@ class HttpRequester(object):
         self.__timeout = timeout
         self.__api_logger = ApiLogger()
 
+    def __log_slow_api_async(self, res, request_data, response):
+        """
+        异步写入慢接口的函数
+        :param res:返回结果的原始值
+        :param request_data:请求的参数
+        :param response:返回结果的组装内容(包含状态码、响应数据、响应时间)
+        :return:
+        """
+
+        def log():
+            self.__api_logger.log_request(res.url, request_data["method"], request_data.get("params"),
+                                          request_data.get("data"),
+                                          request_data.get("json"), response.get("response_time"))
+
+        threading.Thread(target=log).start()
+
+    @allure.step("2.发送HTTP请求")
     def send_request(self, **request_data):
         """
         提供给外部调用的发起请求的方法，本质发起请求是通过私有方法实现的
@@ -72,15 +90,13 @@ class HttpRequester(object):
                 "json_data": data,  # 从原有的res.json()变成了 data，多了层处理
                 "response_time": res.elapsed.total_seconds() * 1000
             }
-            # 慢接口写入csv文件
-            self.__api_logger.log_request(
-                res.url,
-                request_data["method"],
-                request_data["params"],
-                request_data["data"],
-                request_data["json"],
-                response["response_time"]
-            )
+            ## 慢接口写入csv文件
+            # self.__api_logger.log_request(res.url, request_data["method"], request_data["params"], request_data["data"],
+            #                               request_data["json"], response["response_time"])
+
+            # 调用异步写入慢接口
+            self.__log_slow_api_async(res, request_data, response)
+
             logging.info(f"2.发送HTTP请求，响应内容为:{response}")
             return response
 

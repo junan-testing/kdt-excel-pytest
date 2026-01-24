@@ -35,6 +35,7 @@ class SendMessage(object):
         self.result = get_test_result_data()
         self.passed = self.result.get("passed", 0)
         self.failed = self.result.get("failed", 0)  # 默认值给0,避免没有相关数据时显示None
+        self.skipped = self.result.get("skipped", 0)  # 默认值给0,避免没有相关数据时显示None
 
     def send_message(self):
         raise NotImplementedError("发送消息的子类必须实现的方法")
@@ -56,6 +57,7 @@ class SendDingDingMessage(SendMessage):
 - **测试结果** ：
   - 成功：{self.passed}条
   - 失败：{self.failed}条
+  - 跳过：{self.skipped}条
 - **测试报告链接** ： [点击访问]({self.report_link})
         """)
 
@@ -131,6 +133,11 @@ class SendMailMessage(SendMessage):
             background: #ffebee;
             color: #c62828;
         }
+        
+        .skipped {
+            background: #f5f5f5;
+            color: #757575;
+        }
 
         a.report-link {
             display: inline-block;
@@ -167,6 +174,10 @@ class SendMailMessage(SendMessage):
                     <div style="font-size: 1.8rem; font-weight: bold;">%d</div>
                     <div>失败</div>
                 </div>
+                <div class="stat-item skipped">
+                    <div style="font-size: 1.8rem; font-weight: bold;">%d</div>
+                    <div>跳过</div>
+                </div>
             </div>
         </section>
 
@@ -175,7 +186,7 @@ class SendMailMessage(SendMessage):
         </section>
     </article>
 </body>
-</html>""" % (self.now, self.passed, self.failed, self.report_link)
+</html>""" % (self.now, self.passed, self.failed, self.skipped, self.report_link)
             })
 
 
@@ -199,13 +210,15 @@ class SendChatMessage(SendMessage):
         - **测试结果**：
           - 成功：{self.passed}条
           - 失败：{self.failed}条
+          - 跳过：{self.skipped}条
         - **测试报告链接**：[点击访问]({self.report_link})
                 """
             }
         }
         # requests.post(url=webhook_chat, headers=headers, json=data) #跟下面这个方法等价
         # requests.post(url=webhook_chat, headers=headers, data=json.dumps(data))
-        requests.post(url=self.config_wechat.get("webhook"), headers=self.config_wechat.get("headers"), data=json.dumps(data))
+        requests.post(url=self.config_wechat.get("webhook"), headers=self.config_wechat.get("headers"),
+                      data=json.dumps(data))
 
 
 def send_message():

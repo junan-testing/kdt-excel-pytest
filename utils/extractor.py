@@ -151,5 +151,6 @@ def perform_extractions(case, all_vars, response):
             elif isinstance(extractor, DatabaseExtractor):
                 extractor.extract()
         except Exception as e:
-            logging.error(f"在执行{type(extractor).__name__}时，发生错误：{e}") #获取执行对象类的名称;例如：type(1).__name__ 返回结果是int
+            logging.error(f"在执行{type(extractor).__name__}时，发生错误：{e}")  # 获取执行对象类的名称;例如：type(1).__name__ 返回结果是int
+
 

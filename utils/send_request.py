@@ -13,13 +13,14 @@ import logging
 import allure
 import requests
 from utils.database import Database
-from utils.slow_api_write_csv import ApiLogger
-from utils.http_requester import HttpRequester
+from utils.decorator import http_request_wrapper
 
 
-@allure.step("2.发送HTTP请求")
+# @allure.step("2.发送HTTP请求") #因为实际调用是在HttpRequester里面了，所以把步骤放到HttpRequester的里面
+@http_request_wrapper
 def send_http_request(**request_data):
-    return HttpRequester().send_request(**request_data)
+    return request_data
+    # return HttpRequester().send_request(**request_data)
     # res = requests.request(**request_data)
     # response = {
     #     "status_code": res.status_code,

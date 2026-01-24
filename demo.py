@@ -387,18 +387,161 @@ all()函数作用：
 # print(dict1)  # {'name': 'jack', 'age': 18};  #如果字典没有"age"，则设置该键的值为18
 
 """python多线程"""
-import threading
+# import threading
+#
+#
+# def task(thread_name, delay):
+#     print(f"{thread_name}线程开始执行")
+#     time.sleep(delay)
+#     print(f"{thread_name}线程执行结束")
+#
+#
+# t1 = threading.Thread(target=task, args=("线程1", 2))
+# t2 = threading.Thread(target=task, args=("线程2", 2))
+# t3 = threading.Thread(target=task, args=("线程3", 1))
+# t1.start()
+# t2.start()
+# t3.start()
+
+# import threading
+#
+#
+# class A(object):
+#
+#     # 定义一个需要异步执行的函数
+#     # 闭包
+#     def outer(self,name,delay):
+#         def inner_fun():
+#             print(f"异步任务开始执行：{name}")
+#             time.sleep(delay)
+#             print(f"异步任务执行完毕：{name}")
+#         # 创建一个子线程，并且启动
+#         threading.Thread(target=inner_fun).start()
+#
+#     # 定义一个主函数，会执行一些逻辑，并启动异步任务
+#     def main_fun(self):
+#         print("主函数开始运行")
+#
+#         for i in range(5):
+#             print(f"主函数正在处理代码的逻辑：{i}")
+#             time.sleep(1)
+#
+#         # 调用方法来创建一个子线程
+#         self.outer("子线程",2)
+#
+#         for i in range(5):
+#             print(f"主函数继续处理代码的逻辑：{i}")
+#             time.sleep(1)
+#
+#         print("主函数结束运行")
+#
+#
+#
+# if __name__ == '__main__':
+#     A().main_fun()
 
 
-def task(thread_name, delay):
-    print(f"{thread_name}线程开始执行")
-    time.sleep(delay)
-    print(f"{thread_name}线程执行结束")
+"""flask开发一个简单的接口"""
+
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)  # 将当前文件当作一个flask应用
 
 
-t1 = threading.Thread(target=task, args=("线程1", 2))
-t2 = threading.Thread(target=task, args=("线程2", 2))
-t3 = threading.Thread(target=task, args=("线程3", 1))
-t1.start()
-t2.start()
-t3.start()
+@app.route("/")
+def hello_flask():
+    return "hello Flask!"
+
+
+@app.route("/get/data")
+def get_data():
+    data = [
+        {
+            "id": 1,
+            "name": "jack",
+            "age": 21,
+            "sex": "男"
+        }, {
+            "id": 2,
+            "name": "jack2",
+            "age": 21,
+            "sex": "男"
+        }, {
+            "id": 3,
+            "name": "jack3",
+            "age": 21,
+            "sex": "男"
+        }, {
+            "id": 4,
+            "name": "jack4",
+            "age": 21,
+            "sex": "男"
+        },
+    ]
+    # jsonify使用和不使用的区别
+    # jsonify可以给返回的头里面自动加上content_type是json格式
+    # jsonify可以防止一些xss攻击
+    # jsonify使用性能会受到一点影响，可以忽略不计
+    return jsonify(data)
+
+
+@app.route("/api/resouce", methods=["POST"])
+def resource():
+    data = {
+        "id": 1,
+        "name": "jack1",
+        "age": 21,
+        "sex": "男"
+    }
+    return jsonify(data)
+
+
+@app.route("/api/resouce2", methods=["POST", "GET", "PUT", "DELETE"])
+def resource2():
+    if request.method == "GET":
+        data = {
+            "id": 2,
+            "name": "jack2",
+            "age": 22,
+            "sex": "男"
+        }
+    else:
+        data = {
+            "id": 3,
+            "name": "lucy",
+            "age": 19,
+            "sex": "女"
+        }
+    return jsonify(data)
+
+
+@app.route("/get/name", methods=["GET"])
+def get_name():
+    id = int(request.args.get("id"))
+    if id != 0:
+        return {
+            "id": id,
+            "name": "jack2",
+            "age": 22,
+            "sex": "男"
+        }
+    else:
+        return {
+            "id": id,
+            "name": "lucy",
+            "sex": "女"
+        }
+
+
+@app.route("/alter/name", methods=["POST"])
+def alter_name():
+    data = request.get_json()
+    id = data.get("id")
+    if id == 100:
+        return {"code": 200, "msg": "修改成功", "id": id}
+    else:
+        return {"code": 200, "msg": "修改成功"}
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
