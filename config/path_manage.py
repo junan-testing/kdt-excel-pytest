@@ -41,6 +41,11 @@ def get_slow_api_path():
     return root_path() + f"/slow_api/{name}api_request.csv"
 
 
+def get_mock_data_path():
+    """mock数据存放路径"""
+    return root_path() + "/mock_server/mock_data.json"
+
+
 if __name__ == '__main__':
     print("=" * 100)
     print(root_path())
@@ -49,3 +54,4 @@ if __name__ == '__main__':
     print(get_env_path())
     print(get_msg_path())
     print(get_slow_api_path())
+    print(get_mock_data_path())

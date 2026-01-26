@@ -107,7 +107,7 @@ class ReExtractor(Extractor):
     def extract(self, res):  # 需要传入res
         if self.case["reExData"]:
             for key, value in self.eval_data(self.case["reExData"]).items():
-                v = re_match_value(str(res), value, index=1)  # 调用regex.py里面的正则
+                v = re_match_value(str(res), value)  # 调用regex.py里面的正则,0表示获取第一个，1表示获取第二个
                 self.add_to_all_vars(key, v)
             self.log_extraction("正则内容提取", self.case["reExData"])
 

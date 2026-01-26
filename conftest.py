@@ -63,10 +63,10 @@ def pytest_configure(config):
     elif env == "prod":
         os.environ["URL"] = cfg.get_base_url("prod_base_url")
         os.environ["DATABASE"] = str(cfg.get_database_data("prod_database"))
-    else:
-        pass
     # print(os.environ)
 
+    #设置mock环境
+    os.environ["MOCK_URL"] = cfg.get_base_url("mock_url")
 
 # 该钩子函数在 conftest.py 文件中定义
 # 通过 parser.addoption()方法来注册新的命令行参数
@@ -110,3 +110,4 @@ def pytest_collection_modifyitems(config, items):
         # 判断失败重试的次数，大于0的时候去进行重试
         if case.get("reruns") > 0:
             item.add_marker(pytest.mark.flaky(reruns=case.get("reruns")))
+

@@ -1,0 +1,16 @@
+{
+  "GET api/basedata/storecenter/query": {
+    "status_code": 200,
+    "response": {
+      "code":200,
+      "id":"2012017849282990080"
+    }
+  },
+  "GET api/system/user/query": {
+    "status_code": 200,
+    "response": {
+      "code":200,
+      "user_id":110
+    }
+  }
+}

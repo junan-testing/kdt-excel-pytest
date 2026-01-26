@@ -8,6 +8,7 @@
 """正则表达式处理方法"""
 import re
 
+
 # 需要单独写一个方法/函数来处理正则表达式
 def re_match_value(string, pattern, index=0):
     """
@@ -22,3 +23,10 @@ def re_match_value(string, pattern, index=0):
     #     matches.append(match.group())
     matches = [match.group(1) for match in re.finditer(pattern, string)]  # 列表推导式简化步骤
     return matches[index]
+
+
+if __name__ == '__main__':
+    str1 = str({'status_code': 200, 'json_data': {'code': 200, 'id': '2012017849282990080'}, 'response_time': 23.05})
+    pa=r"'id': '(.*?)'"
+
+    print(re_match_value(str1,pa))
