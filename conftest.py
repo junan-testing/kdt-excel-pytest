@@ -18,11 +18,13 @@ from utils.config_parser import GetConfig
 
 # @pytest.fixture(scope="session", autouse=True)
 # def destroy_data():
-#     print("初始化数据")
+#     logging.info("5555555555555555555555555555555555")
 #     yield
+#     logging.info("6666666666666666666666666666666666666")
 #     # 使用with的方法，方便关闭连接对象
 #     with Database() as db:
-#         db.execute_sql(SQL1, SQL2)  # 销毁全部测试数据
+#         db.execute_sql(SQL1, SQL2)
+
 
 def pytest_sessionfinish(session):
     logging.info("开始执行最后的清理数据的工作！！！")

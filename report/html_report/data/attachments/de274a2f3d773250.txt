@@ -1,4 +1,0 @@
-INFO     root:test_runner.py:34 0.用例ID:7 模块:基础信息管理 场景:仓库信息 标题:查看仓库信息
-INFO     root:analyse_case.py:44 1.解析请求数据，请求数据为:{'method': 'get', 'url': 'http://192.168.10.164:5173/api/basedata/storecenter', 'headers': {'accept': 'application/json,text/plain, */*', 'x-auth-token': 'bf994523-1ea1-466e-8c1e-08558272d944'}, 'params': {'id': 2012017849282990080}, 'data': None, 'json': None, 'files': None}
-INFO     root:http_requester.py:100 2.发送HTTP请求，响应内容为:{'status_code': 200, 'json_data': {'code': 200, 'msg': 'success', 'data': {'id': '2012017849282990080', 'code': 'TEST', 'name': '测试仓库1', 'available': True, 'description': ''}, 'traceId': '500ab32739ec1dbb'}, 'response_time': 9.069}
-INFO     root:asserts.py:38 3.HTTP响应断言内容：实际结果(200) == 预期结果(200)
