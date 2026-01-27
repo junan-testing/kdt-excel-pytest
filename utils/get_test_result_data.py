@@ -11,8 +11,6 @@
 import os
 import json
 from config.config import *
-from collections import defaultdict  # 快速创建默认字典的库
-
 
 # 1.测试结果的数据在哪里
 # 在测试报告文件夹内
@@ -56,20 +54,33 @@ from collections import defaultdict  # 快速创建默认字典的库
 #                 result["unknown"] += 1
 # print(result)
 
+from collections import defaultdict  # 快速创建默认字典的库
+
+
+# def get_test_result_data():
+#     # 因为json_report下的所有数据是没有进行合并去重操作的，所以可能存在数据不准确的问题
+#     names = os.listdir(report_path)  # 获取目录下的所有文件名
+#     # 结果统计；
+#     # defaultdict是带默认值的字典
+#     # defaultdict(int):如果键不存在,会自动创建这个键,并把默认值设为int(),也就是0
+#     result = defaultdict(int)  # 创建一个默认字典，这个默认字典里面默认int的类型，默认值是0
+#     for name in names:
+#         if name.endswith("result.json"):  # 判断文件名是否以result.json结尾
+#             # 读取json文件
+#             with open(os.path.join(report_path, name), "r", encoding="utf-8") as file:
+#                 data = json.load(file)
+#                 result[data.get("status", "unknow")] += 1
+#     return result
+
 
 def get_test_result_data():
-    names = os.listdir(report_path)  # 获取目录下的所有文件名
-    # 结果统计；
-    # defaultdict是带默认值的字典
-    # defaultdict(int):如果键不存在,会自动创建这个键,并把默认值设为int(),也就是0
-    result = defaultdict(int)  # 创建一个默认字典，这个默认字典里面默认int的类型，默认值是0
-    for name in names:
-        if name.endswith("result.json"):  # 判断文件名是否以result.json结尾
-            # 读取json文件
-            with open(os.path.join(report_path, name), "r", encoding="utf-8") as file:
-                data = json.load(file)
-                result[data.get("status", "unknow")] += 1
-    return result
+    """
+        通过读取html报告目录下面的summary.json来获取最终的概览数据
+    """
+    summary_path = get_report_path()
+    with open(summary_path, "r", encoding="utf-8") as file:
+        summary = json.load(file)
+        return summary.get("statistic")
 
 
 if __name__ == '__main__':

@@ -21,8 +21,8 @@ def get_excel_file():
 
 
 def get_report_path():
-    """获取测试报告路径"""
-    return root_path() + "/report/json_report"
+    """获取测试报告的json路径"""
+    return root_path() + "/report/html_report/widgets/summary.json"
 
 
 def get_env_path():

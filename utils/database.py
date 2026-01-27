@@ -77,3 +77,9 @@ if __name__ == '__main__':
     # sql1 = "select * from tbl_shop"
     # sql2 = "select * from tbl_shop"
     # db.execute_sql(sql1, sql2)
+
+    #手动删除
+    # SQL1 = "delete from base_data_store_center where code like 'test_ck_%';"
+    # SQL2 = """delete from op_logs where extra like '{"code":"test_ck_%';"""
+    # db.execute_sql(SQL1)
+    # db.execute_sql(SQL2)
