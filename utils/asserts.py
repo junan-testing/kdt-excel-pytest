@@ -108,7 +108,7 @@ class MultipleSqlAssert(BaseSqlAssert):
                 for sql, expected in zip(sql_check, sql_expected):
                     result = send_database_request(sql)
                     logging.info(f"3.数据库多重响应断言内容：预期结果({expected}) in 实际结果({result}))")
-                    pytest.assume(expected in str(result))
+                    pytest.assume(expected in str(result), f"实际结果：{result}，预期结果：{expected}")
 
 
 def obj_sql_processor(case):

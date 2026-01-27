@@ -17,6 +17,12 @@ class BaseAssert:
     """
 
     @staticmethod
+    def assume_msg(bool_res, result, expected):
+        """封装pytest.assume()方便断言定位"""
+        assert_msg = f"预期结果：{expected}，实际结果：{result}"
+        pytest.assume(bool_res, assert_msg)
+
+    @staticmethod
     def status_code_assert(status_code, result):
         """
         请求状态码的断言
@@ -87,18 +93,18 @@ class MainAsserts(BaseAssert):
 
             if key == "status_code":
                 logging.info(f"3.HTTP多重响应断言内容(status_code): 预期结果({value}) in 实际结果({self.__result})")
-                pytest.assume(self.status_code_assert(value, self.__result))
+                self.assume_msg(self.status_code_assert(value, self.__result), self.__result, value)
             if key == "code":
                 logging.info(f"3.多重HTTP响应断言内容(code)：预期结果({value}) in 实际结果({self.__result})")
-                pytest.assume(self.code_assert(value, self.__result))
+                self.assume_msg(self.code_assert(value, self.__result),self.__result,value)
             if key == "str":
                 for v in value:  # 遍历str的元组
                     logging.info(f"3.多重HTTP响应断言内容(str)：预期结果({v}) in 实际结果({self.__result})")
-                    pytest.assume(self.str_assert(v, self.__result))
+                    self.assume_msg(self.str_assert(v, self.__result),self.__result,v)
             if key == "time":
-                response_time=GetKeywords.get_keyword(self.__result,"response_time") #实际响应时间
-                logging.info(f"3.多重HTTP响应断言内容(time)：预期结果({value}) >= ({response_time}) ")
-                pytest.assume(self.time_assert(response_time,value)) #预期响应时间此时就是value的值
+                response_time = GetKeywords.get_keyword(self.__result, "response_time")  # 实际响应时间
+                logging.info(f"3.多重HTTP响应断言内容(time)：预期结果({value}) >= 实际结果({response_time}) ")
+                self.assume_msg(self.time_assert(response_time, value),response_time,value)  # 预期响应时间此时就是value的值
 
             if key == "type":
                 # 1.在返回值里面不只是一个字段需要做类型断言
@@ -113,10 +119,10 @@ class MainAsserts(BaseAssert):
                         # 列表需要去循环出来，然后放到新的类型列表里面去，然后再逐个判断
                         for res in res_list:
                             logging.info(f"3.HTTP多重响应断言内容(type): 预期结果({check_type}) in 实际结果({res})")
-                            pytest.assume(self.type_assert(check_type, res))
+                            self.assume_msg(self.type_assert(check_type, res),res,check_type)
 
                     if isinstance(index, int):  # 判断索引是不是数字类型，如果是数字就说明不是提取的all
                         # 通过index去获取第几个数据进行断言
                         res = GetKeywords.get_keyword(self.__result, check_name, index)
                         logging.info(f"3.HTTP多重响应断言内容(type): 预期结果({check_type}) in 实际结果({res})")
-                        pytest.assume(self.type_assert(check_type, res))
+                        self.assume_msg(self.type_assert(check_type, res),res,check_type)
