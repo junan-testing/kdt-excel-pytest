@@ -20,10 +20,16 @@ from utils.get_test_result_data import get_test_result_data
 
 
 class SendMessage(object):
-    def __init__(self):
+    def __init__(self,env):
+        report_link_dict = {
+            "test": "report_link_test",
+            "sting": "report_link_sting",
+            "prod": "report_link_prod"
+        }
+        report_link = report_link_dict.get(env, "report_link_prod") #env有具体值就获取，没有就返回prod环境的报告地址
         # self.report_link = report_link_new
         self.get_config = GetConfig()
-        self.report_link = self.get_config.get_message_report_path().get("report_link")
+        self.report_link = self.get_config.get_message_report_path().get(report_link)
         self.now = time.strftime("%Y-%m-%d %H:%M:%S",
                                  time.localtime())  # 输出时间，格式为年-月-日 时:分:秒；time.localtime()表示当前时间；time.strftime()表示格式化时间
         # 获取钉钉消息配置
@@ -221,12 +227,12 @@ class SendChatMessage(SendMessage):
                       data=json.dumps(data))
 
 
-def send_message():
+def send_message(env):
     """实际使用时，用几个列表就写几个，大部分情况下，应该就只有一种类型"""
     message_object = [
-        SendDingDingMessage(),
-        SendMailMessage(),
-        SendChatMessage()
+        SendDingDingMessage(env),
+        SendMailMessage(env)
+        # ,SendChatMessage(env)
     ]
     for mo in message_object:
         mo.send_message()
@@ -244,5 +250,5 @@ if __name__ == '__main__':
     # # 企业微信通知
     # chat = SendChatMessage("https://www.sougou.com")
     # chat.send_message()
-
-    send_message()  # 直接调用这一个方法即可
+    env="test"
+    send_message(env)  # 直接调用这一个方法即可
