@@ -31,6 +31,7 @@ def mock_api(path):
     method = request.method
 
     key = method + f" {path}"
+    print(method,path)
 
     # 遍历配置文件里面的key和value
     for k,value in mock_data.items():

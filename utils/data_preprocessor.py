@@ -24,7 +24,7 @@ from utils.get_keywords import GetKeywords
 def get_auth_captcha():
     payload = {
         "method": "get",
-        "url": os.environ["URL"] + "/api/auth/captcha",
+        "url": os.environ["URL"] + "/auth/captcha",
     }
     response = requests.request(**payload).json()
     sn = GetKeywords.get_keyword(response, "sn")
