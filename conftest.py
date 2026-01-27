@@ -8,6 +8,7 @@
 """
     根据实际需要编写具体的胶水文件函数
 """
+import logging
 import os
 import pytest
 from config.config import *
@@ -19,29 +20,20 @@ from utils.config_parser import GetConfig
 def destroy_data():
     print("初始化数据")
     yield
-    Database().execute_sql(SQL1, SQL2)  # 销毁全部测试数据
-    # sqls = [
-    #     SQL1,SQL2
-    # ]
-    # print("\n" + "-" * 60)
-    # print("\n销毁全部数据")
-    # conn = pymysql.Connect(
-    #     host=DB_HOST,
-    #     port=DB_PORT,
-    #     database=DB_NAME,
-    #     user=DB_USER,
-    #     password=DB_PASSWORD,
-    #     charset="utf8",
-    #     autocommit=True  # 自动提交
-    # )
-    # cur = conn.cursor()
-    # # 执行语句
-    # for sql in sqls:
-    #     cur.execute(sql)
-    # print(f"受影响行数：[{conn.affected_rows()}]行")
-    # # 关闭游标和连接
-    # cur.close()
-    # conn.close()
+    # 使用with的方法，方便关闭连接对象
+    with Database() as db:
+        db.execute_sql(SQL1, SQL2)  # 销毁全部测试数据
+
+def pytest_sessionfinish(session):
+    logging.info("开始执行最后的清理数据的工作！！！")
+    # 判断不存在teardown_executed属性的时候，也就是没有执行过的时候来执行代码
+    # hasattr：内置函数，检查对象是否具有指定的属性
+    # session.config：pytest框架中的一个配置对象，包含会话相关的所有配置信息
+    # teardown_executed：属性名，只要执行清理工作就会有这个属性名
+    if not hasattr(session.config,"teardown_executed"):
+        with Database() as db:
+            db.execute_sql(SQL1, SQL2)
+        session.config.teardown_executed = True
 
 
 # 通过os来进行环境变量的设置
