@@ -1,0 +1,1 @@
+{'method': 'post', 'url': 'http://192.168.10.164:5173/api/basedata/storecenter', 'headers': {'accept': 'application/json,text/plain, */*', 'x-auth-token': 'bf994523-1ea1-466e-8c1e-08558272d944'}, 'params': None, 'data': {'code': 'test_ck_04', 'name': '测试仓库4'}, 'json': None, 'files': None}

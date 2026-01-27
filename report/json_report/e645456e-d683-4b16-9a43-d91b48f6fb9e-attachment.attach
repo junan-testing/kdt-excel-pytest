@@ -1,0 +1,1 @@
+{'method': 'post', 'url': 'http://192.168.10.164:5173/api/auth/login', 'headers': {'accept': 'application/json, text/plain, */*'}, 'params': None, 'data': {'password': 'admin', 'username': '1000@admin', 'sn': '2e7c18990343421a8ee55b252e6aa84b', 'captcha': 'abp5'}, 'json': None, 'files': None}

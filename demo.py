@@ -441,107 +441,112 @@ all()函数作用：
 #     A().main_fun()
 
 
-"""flask开发一个简单的接口"""
+# """flask开发一个简单的接口"""
+#
+# from flask import Flask, jsonify, request
+#
+# app = Flask(__name__)  # 将当前文件当作一个flask应用
+#
+#
+# @app.route("/")
+# def hello_flask():
+#     return "hello Flask!"
+#
+#
+# @app.route("/get/data")
+# def get_data():
+#     data = [
+#         {
+#             "id": 1,
+#             "name": "jack",
+#             "age": 21,
+#             "sex": "男"
+#         }, {
+#             "id": 2,
+#             "name": "jack2",
+#             "age": 21,
+#             "sex": "男"
+#         }, {
+#             "id": 3,
+#             "name": "jack3",
+#             "age": 21,
+#             "sex": "男"
+#         }, {
+#             "id": 4,
+#             "name": "jack4",
+#             "age": 21,
+#             "sex": "男"
+#         },
+#     ]
+#     # jsonify使用和不使用的区别
+#     # jsonify可以给返回的头里面自动加上content_type是json格式
+#     # jsonify可以防止一些xss攻击
+#     # jsonify使用性能会受到一点影响，可以忽略不计
+#     return jsonify(data)
+#
+#
+# @app.route("/api/resouce", methods=["POST"])
+# def resource():
+#     data = {
+#         "id": 1,
+#         "name": "jack1",
+#         "age": 21,
+#         "sex": "男"
+#     }
+#     return jsonify(data)
+#
+#
+# @app.route("/api/resouce2", methods=["POST", "GET", "PUT", "DELETE"])
+# def resource2():
+#     if request.method == "GET":
+#         data = {
+#             "id": 2,
+#             "name": "jack2",
+#             "age": 22,
+#             "sex": "男"
+#         }
+#     else:
+#         data = {
+#             "id": 3,
+#             "name": "lucy",
+#             "age": 19,
+#             "sex": "女"
+#         }
+#     return jsonify(data)
+#
+#
+# @app.route("/get/name", methods=["GET"])
+# def get_name():
+#     id = int(request.args.get("id"))
+#     if id != 0:
+#         return {
+#             "id": id,
+#             "name": "jack2",
+#             "age": 22,
+#             "sex": "男"
+#         }
+#     else:
+#         return {
+#             "id": id,
+#             "name": "lucy",
+#             "sex": "女"
+#         }
+#
+#
+# @app.route("/alter/name", methods=["POST"])
+# def alter_name():
+#     data = request.get_json()
+#     id = data.get("id")
+#     if id == 100:
+#         return {"code": 200, "msg": "修改成功", "id": id}
+#     else:
+#         return {"code": 200, "msg": "修改成功"}
+#
+#
+# if __name__ == '__main__':
+#     app.run(debug=True)
 
-from flask import Flask, jsonify, request
+"""获取命令行参数"""
+import sys
 
-app = Flask(__name__)  # 将当前文件当作一个flask应用
-
-
-@app.route("/")
-def hello_flask():
-    return "hello Flask!"
-
-
-@app.route("/get/data")
-def get_data():
-    data = [
-        {
-            "id": 1,
-            "name": "jack",
-            "age": 21,
-            "sex": "男"
-        }, {
-            "id": 2,
-            "name": "jack2",
-            "age": 21,
-            "sex": "男"
-        }, {
-            "id": 3,
-            "name": "jack3",
-            "age": 21,
-            "sex": "男"
-        }, {
-            "id": 4,
-            "name": "jack4",
-            "age": 21,
-            "sex": "男"
-        },
-    ]
-    # jsonify使用和不使用的区别
-    # jsonify可以给返回的头里面自动加上content_type是json格式
-    # jsonify可以防止一些xss攻击
-    # jsonify使用性能会受到一点影响，可以忽略不计
-    return jsonify(data)
-
-
-@app.route("/api/resouce", methods=["POST"])
-def resource():
-    data = {
-        "id": 1,
-        "name": "jack1",
-        "age": 21,
-        "sex": "男"
-    }
-    return jsonify(data)
-
-
-@app.route("/api/resouce2", methods=["POST", "GET", "PUT", "DELETE"])
-def resource2():
-    if request.method == "GET":
-        data = {
-            "id": 2,
-            "name": "jack2",
-            "age": 22,
-            "sex": "男"
-        }
-    else:
-        data = {
-            "id": 3,
-            "name": "lucy",
-            "age": 19,
-            "sex": "女"
-        }
-    return jsonify(data)
-
-
-@app.route("/get/name", methods=["GET"])
-def get_name():
-    id = int(request.args.get("id"))
-    if id != 0:
-        return {
-            "id": id,
-            "name": "jack2",
-            "age": 22,
-            "sex": "男"
-        }
-    else:
-        return {
-            "id": id,
-            "name": "lucy",
-            "sex": "女"
-        }
-
-
-@app.route("/alter/name", methods=["POST"])
-def alter_name():
-    data = request.get_json()
-    id = data.get("id")
-    if id == 100:
-        return {"code": 200, "msg": "修改成功", "id": id}
-    else:
-        return {"code": 200, "msg": "修改成功"}
-
-
-if __name__ == '__main__':
-    app.run(debug=True)
+print(sys.argv)

@@ -1,0 +1,1 @@
+{'method': 'get', 'url': 'http://192.168.10.164:5173/api/basedata/storecenter', 'headers': {'accept': 'application/json,text/plain, */*', 'x-auth-token': 'bf994523-1ea1-466e-8c1e-08558272d944'}, 'params': {'id': 2012017849282990080}, 'data': None, 'json': None, 'files': None}

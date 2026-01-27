@@ -1,0 +1,1 @@
+{'method': 'get', 'url': 'http://127.0.0.1:5000/system/user/query', 'headers': {'accept': 'application/json,text/plain, */*', 'x-auth-token': 'bf994523-1ea1-466e-8c1e-08558272d944'}, 'params': {'pageIndex': 1, 'pageSize': 20, 'available': 'true'}, 'data': None, 'json': None, 'files': None}
