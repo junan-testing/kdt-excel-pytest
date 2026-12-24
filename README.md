@@ -1,89 +1,155 @@
-## KDTExcelPytest
+# kdt-excel-pytest
 
-基于Excel和Pytest的关键词驱动测试框架，用于自动化API测试。
+基于 **Excel + Pytest** 的关键字驱动（KDT）接口自动化测试框架。测试用例在 Excel 中按行定义，由 pytest 参数化执行，覆盖 HTTP 请求、响应断言、数据库断言、数据提取、Mock 服务、测试数据清理与消息通知等场景。
 
+## 功能特性
 
+- **Excel 用例管理**：第 1 行为中文表头，第 2 行为字段名，第 3 行起为用例
+- **HTTP 请求**：支持常见请求方法、请求头、URL/表单/JSON/文件参数
+- **断言**：支持状态码、响应字段、JSONPath 断言及数据库断言（`pytest-assume` 多字段断言）
+- **数据提取**：JSON 提取、SQL 提取、正则提取，提取结果可在后续用例中通过模板引用
+- **环境管理**：`test` / `sting` / `prod` 多环境配置与运行参数切换
+- **测试数据清理**：会话结束后自动执行清理 SQL
+- **Mock 服务**：内置 Flask Mock 服务，用例可通过 `is_mock` 切换至 Mock 地址
+- **报告与通知**：Allure 报告，支持钉钉、企业微信、邮件通知
+- **慢接口统计**：记录慢接口请求到 `slow_api/` 下的 CSV
+- **其他**：用例重试、执行顺序分组、验证码识别（ddddocr）、Redis / RabbitMQ 示例
 
-### 项目简介
-
-本项目是一个基于Excel的关键词驱动测试(KDT)框架，使用Pytest作为测试执行引擎。该框架允许用户在Excel表格中定义测试用例，并自动执行这些测试用例，支持HTTP请求、断言、数据提取和数据库操作等功能。
-项目结构
-
-
-
-### 项目结构
-
-```
-KDTExcelPytest/
-├── config/              # 配置文件目录
-│   └── config.py        # 全局配置文件
-├── data/                # 测试数据目录
-│   ├── 测试用例.xlsx      # 测试用例文件
-│   └── 测试用例完整版.xlsx # 完整测试用例文件
-├── file/                # 测试文件目录
-│   └── 1.jpg            # 测试用图片文件
-├── log/                 # 日志文件目录
-│   └── test.log         # 测试日志文件
-├── report/              # 测试报告目录
-│   └── html_report/     # HTML测试报告
-├── conftest.py          # Pytest配置文件
-├── pytest.ini           # Pytest配置文件
-└── demo.py              # 示例代码文件
-
-```
-
-
-
-### 环境配置
+## 环境要求
 
 - Python 3.10
-- 测试环境URL: `http://192.168.11.131:8888/api/private/v1`
-- MySQL数据库配置:
-  - 主机: `192.168.11.131`
-  - 端口: `3306`
-  - 数据库名: `mydb`
-  - 用户名: `root`
-  - 密码: `123456`
+- MySQL（数据库断言与数据清理）
+- Allure 命令行工具（生成/查看报告）
+- 可选：Redis、RabbitMQ（仅 demo 与部分扩展功能使用）
 
+## 快速开始
 
+```bash
+# 1. 安装依赖
+pip install -r requirements.txt
 
-### 主要功能
+# 2. 安装 Allure 命令行（任选其一）
+npm install -g allure-commandline
+# 或从 https://github.com/allure-framework/allure2/releases 下载并加入 PATH
 
-1. Excel测试用例管理: 使用Excel文件定义和管理测试用例
-2. HTTP请求支持: 支持各种HTTP方法(get, post, put等)
-3. 参数化测试: 支持从Excel中读取测试数据进行参数化测试
-4. 断言机制: 支持HTTP响应断言和数据库断言
-5. 数据提取: 支持从响应中提取数据供后续接口使用
-6. 文件上传: 支持文件上传接口测试
-7. 数据库清理: 测试完成后自动清理测试数据
+# 3. 编辑 config/environment.ini：配置各环境 BASE_URL 与数据库连接
+#    编辑 config/message.ini：配置钉钉/企业微信/邮件通知（不需要通知可留占位值）
 
+# 4. 执行测试（环境参数：test / sting / prod，默认 test）
+python run.py test
 
+# 5. 查看报告
+#    report/html_report/index.html
+```
 
-### 使用说明
+也可以直接调用 pytest：
 
-在 `/data/测试用例.xlsx` 中编写测试用例
+```bash
+python -m pytest testcases/test_runner.py --env=test -v
+```
 
-配置 `/config/config.py` 中的环境参数
+### 启动 Mock 服务
 
-运行自动化测试: `run.py`
+```bash
+python run_mock_server.py
+# 默认监听 http://127.0.0.1:5000，地址对应 environment.ini 的 [mock_url]
+```
 
-查看测试报告：`/report/html_report/index.html`
+在 Excel 中将用例的 `is_mock` 置为 1，即可把请求发送到 Mock 地址。
 
-查看日志：`/log/test.log`
+## 项目结构
 
-### 日志配置
+```text
+kdt-excel-pytest/
+├── apiException/
+│   └── custom_exception.py        # 自定义异常
+├── config/
+│   ├── config.py                  # 全局配置入口
+│   ├── environment.ini            # 多环境 URL 与数据库配置（占位符）
+│   ├── message.ini                # 通知与报告链接配置（占位符）
+│   └── path_manage.py             # 路径管理
+├── data/
+│   ├── 测试用例.xlsx               # 精简用例
+│   └── 测试用例完整版.xlsx         # 默认执行的完整用例
+├── demo/                          # RabbitMQ 等示例
+├── file/                          # 文件上传用例使用的测试文件
+├── log/                           # 运行日志（运行时生成，不入库）
+├── mock_server/
+│   ├── app.py                     # Flask Mock 服务
+│   └── mock_data.json             # Mock 数据
+├── report/                        # Allure 结果与 HTML 报告（运行时生成，不入库）
+├── slow_api/                      # 慢接口统计 CSV（运行时生成，不入库）
+├── testcases/
+│   └── test_runner.py             # pytest 参数化执行入口
+├── utils/                         # 请求、断言、提取、数据库、通知等工具
+├── conftest.py                    # pytest 钩子与环境变量注入
+├── demo.py                        # 示例代码
+├── pytest.ini                     # 日志与 pytest 配置
+├── requirements.txt               # Python 依赖
+├── run.py                         # 执行入口
+└── run_mock_server.py             # Mock 服务入口
+```
 
-日志文件: ./log/test.log
+## Excel 用例编写说明
 
-日志级别: info
+默认读取 `data/测试用例完整版.xlsx` 的 `Sheet1`，第 2 行为字段名，第 3 行起为数据。
 
-控制台输出: 同时在控制台和文件中输出日志
+| 字段 | 说明 |
+| --- | --- |
+| `id` / `feature` / `story` / `order` / `title` | 用例标识、模块、场景、执行顺序、标题 |
+| `method` / `path` | 请求方法与接口路径 |
+| `headers` / `params` / `data` / `json` / `files` | 请求头、URL 参数、表单、JSON 体、上传文件 |
+| `check` / `expected` | 响应校验字段与预期结果（写法见「断言模版」Sheet） |
+| `sql_check` / `sql_expected` | 数据库校验字段与预期结果 |
+| `jsonExData` / `sqlExData` / `reExData` | JSON、SQL、正则提取配置 |
+| `reruns` | 重试次数 |
+| `is_mock` | 是否走 Mock 地址：1 是，0 否 |
+| `is_true` | 是否执行：1 是，0 否 |
 
-注意事项：
+提取出的变量可在后续用例中使用 Jinja2 模板语法引用，例如 `{{ token }}`。
 
+> `config/config.py` 中的 `SQL1` / `SQL2` 定义了会话结束后的清理语句，编写用例时请确保清理条件不会误删非测试数据。
 
-- 项目使用PyCharm作为开发环境
+## 配置说明
 
-- 测试完成后会自动清理数据库中的测试数据
+### config/environment.ini
 
-- 框架支持token认证和文件上传等复杂场景测试
+- `[test_base_url]`、`[sting_base_url]`、`[prod_base_url]`、`[mock_url]`：各环境 `BASE_URL`
+- `[test_database]`、`[sting_database]`、`[prod_database]`：`HOST`、`PORT`、`DATABASE`、`USER`、`PASSWORD`、`CHARSET`
+
+仓库中全部为占位符，请在本地填写真实值；建议直接使用本地独立配置文件并避免提交。
+
+### config/message.ini
+
+- `[dingding]`：钉钉机器人 `webhook` 与 `secret`
+- `[wechat]`：企业微信机器人 `webhook`
+- `[email]`：发件账号、授权码、收件人
+- `[report]`：各环境测试报告链接
+
+不需要通知时保留占位值即可。
+
+## 测试报告与日志
+
+- Allure JSON 结果：`report/json_report/`
+- HTML 报告：`report/html_report/index.html`
+- 运行日志：`log/test.log`
+- 慢接口 CSV：`slow_api/<时间戳>api_request.csv`
+
+## 注意事项
+
+1. 先用 `test` 环境验证，再考虑 `prod`
+2. 会话结束会清理测试数据，执行前确认 `SQL1` / `SQL2` 影响范围
+3. Mock 服务默认以 debug 模式启动，仅用于本地调试
+4. 仓库内配置均为占位符，请勿提交真实的数据库密码、Webhook、邮箱授权码
+5. 验证码识别依赖 ddddocr，首次运行可自动下载模型或按需手动放置模型文件
+
+## 开发规范
+
+- **提交规范**：采用 Conventional Commits，格式 `<type>(<scope>): <描述>`，详见 [CONTRIBUTING.md](CONTRIBUTING.md)
+- **分支管理**：`master` 为主分支；功能、修复、文档使用 `feature/*`、`fix/*`、`docs/*` 短生命周期分支，通过 Pull Request 合并
+- **发布**：使用语义化版本标签 `vX.Y.Z`
+- **仓库命名**：小写字母 + 连字符，例如本仓库 `kdt-excel-pytest`
+
+## 仓库地址
+
+- Gitee: <https://gitee.com/lyh53/kdt-excel-pytest>
