@@ -9,7 +9,7 @@
 from config.path_manage import get_excel_file, get_msg_path, get_env_path, get_report_path, get_slow_api_path
 
 # # 环境基准地址;已经改为配置ini文件设置
-# BASE_URL = "http://192.168.10.164:5173"
+# BASE_URL = "http://127.0.0.1:5173"
 
 # 测试用例文件配
 FILE_PATH = get_excel_file()  # 设置相对路径
@@ -21,20 +21,20 @@ SQL2 = """delete from op_logs where extra like '{"code":"test_ck_%';"""
 SQL3 = ""
 
 # # 钉钉消息通知的配置
-# webhook = "https://oapi.dingtalk.com/robot/send?access_token=6fde2be55677d3a7f0fa43a6e374c8606eb91093666d071cac481aefbefb1d9e"
-# secret = "SECc3f95f5a50f306757ea308e987fbdf09bbd4bff2b856dd9c047704327e8e293f"
+# webhook = "https://oapi.dingtalk.com/robot/send?access_token=YOUR_DINGTALK_ACCESS_TOKEN"
+# secret = "YOUR_DINGTALK_SECRET"
 #
 # # 查看测试报告地址
 # report_link = "https://www.baidu.com"
 #
 # # 企业微信消息通知的配置
-# webhook_chat = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=a7531a0a-f8ad-4840-b7c0-27ae94105e9e"
+# webhook_chat = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_WECHAT_WEBHOOK_KEY"
 # headers = {"Content-Type": "application/json"}
 #
 # # 邮件消息通知的配置
-# mail_username = "lyh2235478004@163.com"
-# mail_password = "WAnpFi5eg43YCriL"  # 邮箱授权码
-# recipients = ["liu2235478004@163.com", "liu2235478004@163.com"]  # 收件人列表
+# mail_username = "your-email@example.com"
+# mail_password = "YOUR_SMTP_AUTH_CODE"  # 邮箱授权码
+# recipients = ["recipient@example.com", "recipient@example.com"]  # 收件人列表
 
 # json测试结果存放的目录
 report_path = get_report_path()

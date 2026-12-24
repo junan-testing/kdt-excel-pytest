@@ -66,5 +66,5 @@ if __name__ == '__main__':
     import os
 
     os.environ[
-        "DATABASE"] = '{"host": "192.168.10.164", "port": 3306, "database": "xingyun", "user": "root", "password": "123456"}'
+        "DATABASE"] = '{"host": "127.0.0.1", "port": 3306, "database": "xingyun", "user": "root", "password": "change-me"}'
     print("测试仓库4" in str(send_database_request("select name from base_data_store_center where code='test_ck_04';")))

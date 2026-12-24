@@ -18,13 +18,13 @@ def call_back(ch, method, properties, body):  # 固定写法，函数参数为�
 
 
 # 1.创建证书，输入账号和密码
-Credentials = pika.PlainCredentials("admin", "123456Aa")
+Credentials = pika.PlainCredentials("admin", "change-me")
 
 # 2.创建RabbitMQ连接对象
 # pika.BlockingConnection作用是阻塞当前线程，等待RabbitMQ服务器响应
 # pika.ConnectionParameters作用是创建RabbitMQ连接参数对象
 conn = pika.BlockingConnection(pika.ConnectionParameters(
-    host="192.168.11.161",
+    host="your-rabbitmq-host",
     credentials=Credentials
 ))
 

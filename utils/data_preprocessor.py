@@ -79,7 +79,7 @@ def get_res_sn_text():
 
 
 if __name__ == '__main__':
-    os.environ["URL"] = "http://192.168.10.164:5173"
+    os.environ["URL"] = "http://127.0.0.1:5173"
     # print(dddd_ocr_text())
 
     data = {"password": "admin", "username": "1000@admin", "sn": get_res_sn_text()["sn"],

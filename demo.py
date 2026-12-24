@@ -13,10 +13,10 @@
 # # 2.导包
 # import zmail
 #
-# username = "lyh2235478004@163.com"
+# username = "your-email@example.com"
 #
 # # 邮箱的password是指的授权码，并不是邮箱的登录密码
-# password = "WAnpFi5eg43YCriL"
+# password = "YOUR_SMTP_AUTH_CODE"
 #
 # mail = zmail.server(username, password)
 # # recipients:收件人，通常都是使用的列表，
@@ -26,7 +26,7 @@
 # # content_text：文本内容（纯文本）
 # # content_html：html格式的内容
 # # attachments：附件地址，发送邮件的附件
-# mail.send_mail(recipients=["liu2235478004@163.com"],
+# mail.send_mail(recipients=["recipient@example.com"],
 #                mail={
 #                    "subject":"接口自动化通知",
 #                    "content_html":content_html % report_link
@@ -41,7 +41,7 @@ import json
 # 1.企业微信没有第三方的库
 
 # 2.企业微信消息同样是webhook地址，可以通过requests库来发送消息
-webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=a7531a0a-f8ad-4840-b7c0-27ae94105e9e"
+webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_WECHAT_WEBHOOK_KEY"
 headers = {"Content-Type": "application/json"}
 
 ## 文本消息发送

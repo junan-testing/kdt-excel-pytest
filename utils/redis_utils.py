@@ -78,7 +78,7 @@ class RedisManager:  # redis管理类
 
 if __name__ == '__main__':
     # 创建RedisManager,连接Redis
-    redis_manager = RedisManager(host="192.168.11.161")
+    redis_manager = RedisManager(host="your-rabbitmq-host")
     # 设置字符型值
     redis_manager.set_string("A", "11")
     # 获取字符型值

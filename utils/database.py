@@ -81,7 +81,7 @@ class Database:
 
 if __name__ == '__main__':
     os.environ[
-        "DATABASE"] = '{"host": "192.168.10.164", "port": 3306, "database": "xingyun", "user": "root", "password": "123456"}'
+        "DATABASE"] = '{"host": "127.0.0.1", "port": 3306, "database": "xingyun", "user": "root", "password": "change-me"}'
     db = Database()  # 报错的原因是环境变量没有DATABASE的值
     print(db.get_one("select * from base_data_store_center"))
     # print(db.get_one("select name from base_data_store_center where code='test_ck_03';"))
