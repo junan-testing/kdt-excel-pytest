@@ -1,2 +1,0 @@
-timestamp,url,method,params,data,json,response_time
-2026-01-27 18:58:21,http://127.0.0.1:5173/api/auth/login,post,,"{'password': 'admin', 'username': '1000@admin', 'sn': '2e7c18990343421a8ee55b252e6aa84b', 'captcha': 'abp5'}",,237.661
