@@ -83,4 +83,4 @@ run.py        执行入口（跑用例 → 生成报告 → 发通知）
 
 仓库暂未添加 LICENSE 文件。在补上之前，默认保留所有权利；想复用代码先开 Issue 问一下。
 
-Gitee 镜像：<https://gitee.com/lyh53/kdt-excel-pytest>
+Gitee 镜像：<https://gitee.com/junan-testing/kdt-excel-pytest>
